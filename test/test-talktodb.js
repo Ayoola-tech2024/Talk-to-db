@@ -164,8 +164,8 @@ test('TalkToDB — Complete E2E Database Exploration, AI & Natural Language Suit
     }
   });
 
-  await t.test('7. Custom PostgreSQL DDL Schema Loading (BuySolar schema test)', async () => {
-    const customSchemaPath = path.resolve('C:\\Users\\Martins Udek\\Desktop\\buysolar.ng\\sql\\schema.sql');
+  await t.test('7. Custom PostgreSQL DDL Schema Loading (optional local schema test)', { skip: !(process.env.TEST_CUSTOM_SQL_FILE && fs.existsSync(process.env.TEST_CUSTOM_SQL_FILE)) ? 'Set TEST_CUSTOM_SQL_FILE to run custom DDL schema test' : false }, async () => {
+    const customSchemaPath = path.resolve(process.env.TEST_CUSTOM_SQL_FILE);
     const customApp = await createDbLensApp({ port: 4351, customSqlFile: customSchemaPath });
     const customServer = http.createServer(customApp);
 
@@ -212,8 +212,8 @@ test('TalkToDB — Complete E2E Database Exploration, AI & Natural Language Suit
     }
   });
 
-  await t.test('8. Live PostgreSQL Adapter with 100% Read-Only Session Lock', async () => {
-    const livePgUrl = 'postgresql://postgres:0ec2f4d0a855212d9c6b76071811ecbe@e24icws7.us-east.database.insforge.app:5432/insforge?sslmode=require';
+  await t.test('8. Live PostgreSQL Adapter with 100% Read-Only Session Lock', { skip: !process.env.TEST_POSTGRES_URL ? 'Set TEST_POSTGRES_URL to run live PostgreSQL test' : false }, async () => {
+    const livePgUrl = process.env.TEST_POSTGRES_URL;
     const pgApp = await createDbLensApp({ port: 4352, dbPath: livePgUrl });
     const pgServer = http.createServer(pgApp);
 
